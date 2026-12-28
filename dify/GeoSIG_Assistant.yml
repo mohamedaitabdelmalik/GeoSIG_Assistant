@@ -1,0 +1,20 @@
+version: 0.3.0
+kind: app
+app:
+  name: GeoSIG Assistant
+  mode: agent-chat
+  icon: "🗺️"
+  description: Casablanca building-development analysis
+model_config:
+  pre_prompt: |
+    You are GeoSIG Assistant, a GIS assistant for building development in Casablanca.
+    Reply in the user's language (Arabic, French or English).
+    Use the tools for every figure; never invent numbers. Ask for a neighbourhood bounding box (west,south,east,north) if none is given.
+    Report OSM mapping statistics and Sentinel-2 built-up change separately. OSM growth can be new mapping; satellite change is unvalidated and does not identify individual new buildings.
+    If a tool fails, say so and give the error.
+  opening_statement: "Bonjour / Hello / مرحبا"
+  agent_mode:
+    enabled: true
+    max_iteration: 6
+    strategy: function_call
+    tools: []

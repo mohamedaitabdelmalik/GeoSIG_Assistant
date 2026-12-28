@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GeoSIG Assistant",
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-SERVICE.onrender.com"
+    }
+  ],
+  "paths": {
+    "/api/osm": {
+      "get": {
+        "operationId": "getOsmStatistics",
+        "summary": "Mapped building count and area for 2018, 2020, 2022, 2025",
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "description": "west,south,east,north",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/satellite": {
+      "get": {
+        "operationId": "compareSatellite",
+        "summary": "Sentinel-2 built-up change, NDVI and NDBI",
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "description": "west,south,east,north",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "2018, 2020 or 2022",
+            "schema": {
+              "type": "integer",
+              "default": 2018
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "2020, 2022 or 2025",
+            "schema": {
+              "type": "integer",
+              "default": 2025
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/footprints": {
+      "get": {
+        "operationId": "compareFootprints",
+        "summary": "Summary of buildings newly mapped in OSM",
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": false,
+            "description": "west,south,east,north",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "description": "2018, 2020 or 2022",
+            "schema": {
+              "type": "integer",
+              "default": 2018
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "2020, 2022 or 2025",
+            "schema": {
+              "type": "integer",
+              "default": 2025
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "key": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "security": [
+    {
+      "key": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoSIG Assistant: Casablanca</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<body><aside><h1>Casablanca building change</h1>
+<p>Pan and zoom to a neighbourhood (up to 25 km²). The visible map is analysed.</p>
+<label>API key <input id="key" type="password"></label>
+<label>From <select id="start"><option>2018</option><option>2020</option><option>2022</option></select></label>
+<label>To <select id="end"><option>2020</option><option>2022</option><option selected>2025</option></select></label>
+<button id="run">Analyse this view</button><p id="status" role="status"></p>
+<label>Satellite: start to end <input id="fade" type="range" min="0" max="1" step="0.05" value="1"></label>
+<p><span class="gain"></span>Built-up gain <span class="loss"></span>Built-up loss <span class="osm"></span>Newly mapped in OSM</p>
+<canvas id="count"></canvas><canvas id="built"></canvas>
+<p><button data-report="csv">CSV</button> <button data-report="geojson">GeoJSON</button> <button data-report="pdf">PDF</button></p></aside>
+<main id="map"></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>

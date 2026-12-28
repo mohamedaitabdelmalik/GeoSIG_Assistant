@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: geosig-assistant
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: OHSOME_API_KEY
+        sync: false
+      - key: BACKEND_API_KEY
+        generateValue: true
